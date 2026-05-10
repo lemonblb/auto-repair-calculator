@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<!-- saved from url=(0073)file:///C:/Users/soony/Downloads/auto_repair_bronx_flyer_calculateur.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<link href="./1_files/css2" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a0a0a; font-family: 'Barlow', sans-serif; color: #fff; }
+
+  .flyer { max-width: 820px; margin: 0 auto; background: #111; }
+
+  .header {
+    background: #1a1a1a;
+    border-bottom: 3px solid #e8a000;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .header-text { flex: 1; }
+  .brand-name { font-family: 'Bebas Neue', sans-serif; font-size: 46px; color: #fff; line-height: 0.9; letter-spacing: 2px; }
+  .brand-name span { color: #e8a000; }
+  .tagline { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; color: #888; letter-spacing: 3px; text-transform: uppercase; margin-top: 5px; }
+  .est-badge { background: #e8a000; color: #000; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 2px; padding: 3px 10px; display: inline-block; margin-top: 6px; }
+
+  /* CALCULATOR */
+  .calc-bar {
+    background: #222;
+    border-bottom: 2px solid #e8a000;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .calc-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: #e8a000;
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+
+  .calc-input-wrap {
+    display: flex;
+    align-items: center;
+    background: #111;
+    border: 1px solid #e8a000;
+    padding: 8px 14px;
+    gap: 8px;
+    flex: 1;
+    max-width: 280px;
+  }
+
+  .calc-input-wrap span { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: #e8a000; }
+
+  .calc-input-wrap input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    width: 100%;
+    letter-spacing: 1px;
+  }
+
+  .calc-note {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    color: #666;
+    letter-spacing: 1px;
+    flex: 1;
+  }
+
+  /* SECTIONS */
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: #e8a000;
+    padding: 0 28px;
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, #e8a000, transparent); }
+
+  /* PERF GRID */
+  .perf-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    padding: 14px 28px;
+  }
+
+  .perf-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-top: 2px solid #e8a000;
+    padding: 12px 10px;
+  }
+
+  .perf-card.turbo { border-top-color: #ff6b00; }
+
+  .perf-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #e8a000;
+    margin-bottom: 10px;
+  }
+
+  .perf-card.turbo .perf-card-title { color: #ff6b00; }
+
+  .perf-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+
+  .perf-label { font-size: 11px; color: #888; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.5px; }
+
+  .perf-pct { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; color: #555; }
+
+  .perf-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    color: #fff;
+    display: block;
+    margin-top: 1px;
+    margin-bottom: 5px;
+  }
+
+  .perf-bar-wrap { width: 100%; height: 2px; background: #2a2a2a; margin-bottom: 8px; }
+  .perf-bar { height: 2px; background: linear-gradient(90deg, #e8a000, #ff6b00); }
+
+  .turbo-big {
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  .turbo-big .price-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    color: #ff6b00;
+    line-height: 1;
+  }
+
+  .turbo-big .pct-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    color: #666;
+    letter-spacing: 2px;
+    margin-top: 2px;
+  }
+
+  /* CUSTOM */
+  .custom-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 0 28px 14px;
+  }
+
+  .custom-block { background: #1a1a1a; border: 1px solid #2a2a2a; }
+
+  .custom-block-title {
+    background: #222;
+    border-bottom: 1px solid #2a2a2a;
+    padding: 7px 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #e8a000;
+  }
+
+  .custom-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    border-bottom: 1px solid #1e1e1e;
+  }
+
+  .custom-item:last-child { border-bottom: none; }
+  .custom-item-name { font-size: 11px; color: #ccc; font-family: 'Barlow Condensed', sans-serif; }
+  .custom-item-price { font-family: 'Bebas Neue', sans-serif; font-size: 15px; color: #e8a000; white-space: nowrap; margin-left: 6px; }
+
+  /* CONSO */
+  .conso-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 0 28px 24px;
+  }
+
+  .conso-card { background: #1a1a1a; border: 1px solid #2a2a2a; padding: 10px; text-align: center; }
+  .conso-name { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #888; margin-bottom: 3px; }
+  .conso-price { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: #fff; }
+  .conso-note { font-size: 10px; color: #555; margin-top: 2px; font-family: 'Barlow Condensed', sans-serif; }
+
+  /* FOOTER */
+  .footer {
+    background: #e8a000;
+    padding: 12px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-text { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: #000; letter-spacing: 2px; }
+  .footer-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; color: #333; letter-spacing: 1px; }
+
+  .stripe { height: 4px; background: repeating-linear-gradient(90deg, #e8a000 0px, #e8a000 18px, #111 18px, #111 22px); }
+</style>
+</head>
+<body>
+<div class="flyer">
+
+  <!-- HEADER -->
+  <div class="header">
+    <img src="file:///C:/mnt/user-data/uploads/logo.png" style="width: 100px; height: 100px; object-fit: contain; flex-shrink: 0; display: none;" alt="Logo" onerror="this.style.display=&#39;none&#39;">
+    <div class="header-text">
+      <div class="brand-name">AUTO REPAIR<br><span>BRONX</span></div>
+      <div class="tagline">We Fix It Right. We Keep The Grooving.</div>
+      <div class="est-badge">EST. 2024</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-family:&#39;Bebas Neue&#39;,sans-serif;font-size:30px;color:#e8a000;line-height:1;">TARIFS</div>
+      <div style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-size:11px;color:#666;letter-spacing:2px;">OFFICIEL 2024</div>
+    </div>
+  </div>
+
+  <div class="stripe"></div>
+
+  <!-- CALCULATOR -->
+  <div class="calc-bar">
+    <div class="calc-label">💰 PRIX DU VÉHICULE :</div>
+    <div class="calc-input-wrap">
+      <span>$</span>
+      <input type="number" id="vehiclePrice" value="50000" min="0" step="1000" placeholder="50000">
+    </div>
+    <div class="calc-note">Les prix de performance sont calculés<br>en % de la valeur de votre véhicule</div>
+  </div>
+
+  <!-- PERFORMANCE -->
+  <div class="section-title">⚙ PERFORMANCE</div>
+
+  <div class="perf-grid">
+
+    <div class="perf-card">
+      <div class="perf-card-title">🔩 Moteur</div>
+      <div class="perf-row"><span class="perf-label">Niv. 1</span><span class="perf-pct">8%</span></div>
+      <span class="perf-price" data-pct="8">4 000$</span>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:20%"></div></div>
+      <div class="perf-row"><span class="perf-label">Niv. 2</span><span class="perf-pct">15%</span></div>
+      <span class="perf-price" data-pct="15">7 500$</span>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:37%"></div></div>
+      <div class="perf-row"><span class="perf-label">Niv. 3</span><span class="perf-pct">25%</span></div>
+      <span class="perf-price" data-pct="25">12 500$</span>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:62%"></div></div>
+      <div class="perf-row"><span class="perf-label">Niv. 4</span><span class="perf-pct">40%</span></div>
+      <span class="perf-price" data-pct="40">20 000$</span>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:100%"></div></div>
+    </div>
+
+    <div class="perf-card">
+      <div class="perf-card-title">🛑 Freins</div>
+      <div class="perf-row"><span class="perf-label">Niv. 1</span><span class="perf-pct">5%</span></div>
+      <span class="perf-price" data-pct="5">2 500$</span>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:33%"></div></div>
+      <div class="perf-row"><span class="perf-label">Niv. 2</span><span class="perf-pct">10%</span></div>
+      <span class="perf-price" data-pct="10">5 000$</span>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:66%"></div></div>
+      <div class="perf-row"><span class="perf-label">Niv. 3</span><span class="perf-pct">15%</span></div>
+      <span class="perf-price" data-pct="15">7 500$</span>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:100%"></div></div>
+    </div>
+
+    <div class="perf-card">
+      <div class="perf-card-title">⚡ Trans.</div>
+      <div class="perf-row"><span class="perf-label">Niv. 1</span><span class="perf-pct">5%</span></div>
+      <span class="perf-price" data-pct="5">2 500$</span>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:25%"></div></div>
+      <div class="perf-row"><span class="perf-label">Niv. 2</span><span class="perf-pct">12%</span></div>
+      <span class="perf-price" data-pct="12">6 000$</span>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:60%"></div></div>
+      <div class="perf-row"><span class="perf-label">Niv. 3</span><span class="perf-pct">20%</span></div>
+      <span class="perf-price" data-pct="20">10 000$</span>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:100%"></div></div>
+    </div>
+
+    <div class="perf-card">
+      <div class="perf-card-title">🔄 Suspens.</div>
+      <div class="perf-row"><span class="perf-label">Niv. 1</span><span class="perf-pct">3%</span></div>
+      <span class="perf-price" data-pct="3">1 500$</span>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:30%"></div></div>
+      <div class="perf-row"><span class="perf-label">Niv. 2</span><span class="perf-pct">5%</span></div>
+      <span class="perf-price" data-pct="5">2 500$</span>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:50%"></div></div>
+      <div class="perf-row"><span class="perf-label">Niv. 3</span><span class="perf-pct">7%</span></div>
+      <span class="perf-price" data-pct="7">3 500$</span>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:70%"></div></div>
+      <div class="perf-row"><span class="perf-label">Niv. 4</span><span class="perf-pct">10%</span></div>
+      <span class="perf-price" data-pct="10">5 000$</span>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:100%"></div></div>
+    </div>
+
+    <div class="perf-card turbo">
+      <div class="perf-card-title">💨 Turbo</div>
+      <div class="turbo-big">
+        <div class="price-big" id="turboPrice">12 500$</div>
+        <div class="pct-label">25% DU VÉHICULE</div>
+        <div style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-size:10px;color:#555;letter-spacing:1px;margin-top:4px;">NIVEAU UNIQUE</div>
+      </div>
+      <div class="perf-bar-wrap" style="margin-top:8px;"><div class="perf-bar" style="width:100%;background:linear-gradient(90deg,#ff6b00,#e8a000);"></div></div>
+    </div>
+
+  </div>
+
+  <!-- CUSTOM -->
+  <div class="section-title">🎨 CUSTOM &amp; TUNING</div>
+
+  <div class="custom-grid">
+    <div class="custom-block">
+      <div class="custom-block-title">🎨 Peinture</div>
+      <div class="custom-item"><span class="custom-item-name">Classique / Mate</span><span class="custom-item-price">1 500$</span></div>
+      <div class="custom-item"><span class="custom-item-name">Métallisée / Nacrée</span><span class="custom-item-price">3 000$</span></div>
+      <div class="custom-item"><span class="custom-item-name">Métal brossé / Chrome</span><span class="custom-item-price">6 000$</span></div>
+    </div>
+    <div class="custom-block">
+      <div class="custom-block-title">🚗 Extérieur</div>
+      <div class="custom-item"><span class="custom-item-name">Kit Carrosserie (Pare-choc/Jupes)</span><span class="custom-item-price">2 500$/pce</span></div>
+      <div class="custom-item"><span class="custom-item-name">Aileron (Spoiler)</span><span class="custom-item-price">3 500$</span></div>
+      <div class="custom-item"><span class="custom-item-name">Capot / Échappement</span><span class="custom-item-price">2 000$</span></div>
+      <div class="custom-item"><span class="custom-item-name">Rollcage (Arceau de sécurité)</span><span class="custom-item-price">4 500$</span></div>
+    </div>
+    <div class="custom-block">
+      <div class="custom-block-title">🔵 Roues</div>
+      <div class="custom-item"><span class="custom-item-name">Jantes (Sport/SUV/Luxe)</span><span class="custom-item-price">4 000$</span></div>
+      <div class="custom-item"><span class="custom-item-name">Couleur des Jantes</span><span class="custom-item-price">800$</span></div>
+      <div class="custom-item"><span class="custom-item-name">Fumée de pneus (Couleur)</span><span class="custom-item-price">2 500$</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="custom-block">
+        <div class="custom-block-title">💡 Lumières</div>
+        <div class="custom-item"><span class="custom-item-name">Phares Xénon</span><span class="custom-item-price">1 500$</span></div>
+        <div class="custom-item"><span class="custom-item-name">Kits Néons (Sous châssis)</span><span class="custom-item-price">5 000$</span></div>
+        <div class="custom-item"><span class="custom-item-name">Couleur des Néons</span><span class="custom-item-price">1 000$</span></div>
+      </div>
+      <div class="custom-block">
+        <div class="custom-block-title">🪟 Fenêtres</div>
+        <div class="custom-item"><span class="custom-item-name">Teintage (Léger à Limo)</span><span class="custom-item-price">1 200$</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONSO -->
+  <div class="section-title">🔧 CONSOMMABLES</div>
+
+  <div class="conso-grid">
+    <div class="conso-card"><div class="conso-name">Répar. Moteur</div><div class="conso-price">230$</div></div>
+    <div class="conso-card"><div class="conso-name">Répar. Carross.</div><div class="conso-price">100$</div></div>
+    <div class="conso-card"><div class="conso-name">Nettoyage</div><div class="conso-price">70$</div></div>
+    <div class="conso-card"><div class="conso-name">Dépannage</div><div class="conso-price">100$</div><div class="conso-note">à partir de</div></div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <div class="footer-text">AUTO REPAIR BRONX</div>
+      <div class="footer-sub">WE FIX IT RIGHT. WE KEEP THE GROOVING.</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-family:&#39;Bebas Neue&#39;,sans-serif;font-size:16px;color:#000;letter-spacing:2px;">EST. 2024</div>
+      <div style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-size:10px;color:#333;letter-spacing:1px;">THE BRONX, NEW YORK</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function fmt(n) {
+  return Math.round(n).toLocaleString('fr-FR') + '$';
+}
+
+function update() {
+  const v = parseFloat(document.getElementById('vehiclePrice').value) || 0;
+
+  document.querySelectorAll('.perf-price[data-pct]').forEach(el => {
+    const pct = parseFloat(el.getAttribute('data-pct'));
+    el.textContent = fmt(v * pct / 100);
+  });
+
+  document.getElementById('turboPrice').textContent = fmt(v * 25 / 100);
+}
+
+document.getElementById('vehiclePrice').addEventListener('input', update);
+update();
+</script>
+
+
+</body></html>
